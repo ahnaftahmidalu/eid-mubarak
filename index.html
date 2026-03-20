@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eid Mubarak Raisababui</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #2d1b4e, #243b6b);
+      overflow: hidden;
+      color: white;
+    }
+
+    .container { width: 100vw; height: 100vh; position: relative; }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .slide.active { display: flex; }
+
+    .card {
+      width: 90%;
+      max-width: 900px;
+      min-height: 420px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 30px;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 25px;
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 7vw, 5rem);
+      font-weight: 800;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #ff9ecf, #ffe28a, #8cc8ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .moon {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: #f7df82;
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    .moon::after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 35px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: #1a2748;
+    }
+
+    .photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid white;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .prev { background: white; color: black; }
+    .next { background: pink; color: white; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Slide 1 -->
+  <div class="slide active">
+    <div class="card">
+      <h1 class="gradient-text">Assalamualaikum Baby 💖</h1>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <div class="card">
+      <div class="moon"></div>
+      <h1>
+        Tumi amar <span class="gradient-text">personal chaad</span> 🌙
+      </h1>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <div class="card">
+      <!-- IMPORTANT: image file name MUST be raisa.jpg -->
+      <img src="raisa.jpg" class="photo" />
+
+      <h1 class="gradient-text">
+        Eid Mubarak<br>Raisababuiiiii ✨
+      </h1>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button class="prev" onclick="changeSlide(-1)">আগে</button>
+    <button class="next" onclick="changeSlide(1)">পরের পেজ</button>
+  </div>
+
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+
+function changeSlide(dir) {
+  slides[current].classList.remove("active");
+  current = (current + dir + slides.length) % slides.length;
+  slides[current].classList.add("active");
+}
+</script>
+
+</body>
+</html>
